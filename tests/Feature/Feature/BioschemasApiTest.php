@@ -7,6 +7,7 @@ use App\Models\Contributor;
 use App\Models\Repository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class BioschemasApiTest extends TestCase
@@ -23,7 +24,7 @@ class BioschemasApiTest extends TestCase
         ], $overrides));
     }
 
-    /** @test */
+    #[Test]
     public function bioschemas_endpoint_returns_paginated_json(): void
     {
         Queue::fake();
@@ -39,7 +40,7 @@ class BioschemasApiTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function bioschemas_endpoint_defaults_to_25_per_page(): void
     {
         Queue::fake();
@@ -52,7 +53,7 @@ class BioschemasApiTest extends TestCase
         $this->assertCount(25, $response->json('data'));
     }
 
-    /** @test */
+    #[Test]
     public function bioschemas_endpoint_respects_per_page_parameter(): void
     {
         Queue::fake();
@@ -65,7 +66,7 @@ class BioschemasApiTest extends TestCase
         $this->assertCount(5, $response->json('data'));
     }
 
-    /** @test */
+    #[Test]
     public function bioschemas_endpoint_caps_per_page_at_50(): void
     {
         Queue::fake();
@@ -76,7 +77,7 @@ class BioschemasApiTest extends TestCase
         $response->assertJsonPath('meta.per_page', 50);
     }
 
-    /** @test */
+    #[Test]
     public function bioschemas_endpoint_paginates_correctly(): void
     {
         Queue::fake();
@@ -93,7 +94,7 @@ class BioschemasApiTest extends TestCase
         $this->assertNull($page2->json('links.next'));
     }
 
-    /** @test */
+    #[Test]
     public function bioschemas_endpoint_excludes_disabled_repositories(): void
     {
         Queue::fake();
@@ -106,7 +107,7 @@ class BioschemasApiTest extends TestCase
         $response->assertJsonPath('meta.total', 1);
     }
 
-    /** @test */
+    #[Test]
     public function bioschemas_endpoint_includes_contributors(): void
     {
         Queue::fake();
@@ -135,7 +136,7 @@ class BioschemasApiTest extends TestCase
         $this->assertEquals('ACME Corp', $alice['affiliation']['name']);
     }
 
-    /** @test */
+    #[Test]
     public function bioschemas_endpoint_uses_orcid_as_author_id_when_contributor_matches(): void
     {
         Queue::fake();
@@ -164,7 +165,7 @@ class BioschemasApiTest extends TestCase
         $this->assertContains('https://github.com/alice', (array) $authorNode['sameAs']);
     }
 
-    /** @test */
+    #[Test]
     public function bioschemas_endpoint_includes_schema_context_in_each_item(): void
     {
         Queue::fake();

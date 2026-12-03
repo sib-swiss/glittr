@@ -9,6 +9,7 @@ use App\Models\Repository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Queue;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class JsonLdTest extends TestCase
@@ -26,7 +27,7 @@ class JsonLdTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function get_json_ld_array_returns_correct_context_and_type(): void
     {
         Queue::fake();
@@ -38,7 +39,7 @@ class JsonLdTest extends TestCase
         $this->assertEquals('LearningResource', $jsonLd['@type']);
     }
 
-    /** @test */
+    #[Test]
     public function get_json_ld_array_includes_contributors_as_persons(): void
     {
         Queue::fake();
@@ -76,7 +77,7 @@ class JsonLdTest extends TestCase
         $this->assertArrayNotHasKey('sameAs', $bob);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_image_and_affiliation_are_included_in_json_ld(): void
     {
         Queue::fake();
@@ -100,7 +101,7 @@ class JsonLdTest extends TestCase
         $this->assertEquals('ACME Corp', $alice['affiliation']['name']);
     }
 
-    /** @test */
+    #[Test]
     public function contributor_without_avatar_or_company_omits_image_and_affiliation(): void
     {
         Queue::fake();
@@ -122,7 +123,7 @@ class JsonLdTest extends TestCase
         $this->assertArrayNotHasKey('affiliation', $bob);
     }
 
-    /** @test */
+    #[Test]
     public function contributors_are_ordered_by_contributions_descending(): void
     {
         Queue::fake();
@@ -145,7 +146,7 @@ class JsonLdTest extends TestCase
         $this->assertEquals('https://github.com/low', $contributors[2]['@id']);
     }
 
-    /** @test */
+    #[Test]
     public function bots_are_excluded_from_contributors(): void
     {
         Queue::fake();
@@ -165,7 +166,7 @@ class JsonLdTest extends TestCase
         $this->assertEquals('https://github.com/alice', $contributors[0]['@id']);
     }
 
-    /** @test */
+    #[Test]
     public function author_with_matching_contributor_orcid_uses_orcid_as_id(): void
     {
         Queue::fake();
@@ -195,7 +196,7 @@ class JsonLdTest extends TestCase
         $this->assertContains('https://github.com/alice', (array) $authorNode['sameAs']);
     }
 
-    /** @test */
+    #[Test]
     public function author_without_contributor_orcid_keeps_github_url_as_id(): void
     {
         Queue::fake();
@@ -223,7 +224,7 @@ class JsonLdTest extends TestCase
         $this->assertArrayNotHasKey('sameAs', $authorNode);
     }
 
-    /** @test */
+    #[Test]
     public function get_json_ld_array_is_cached(): void
     {
         Queue::fake();
@@ -236,7 +237,7 @@ class JsonLdTest extends TestCase
         $this->assertNotNull(Cache::get($repository->jsonLdCacheKey()));
     }
 
-    /** @test */
+    #[Test]
     public function cache_is_invalidated_when_repository_is_saved(): void
     {
         Queue::fake();
@@ -250,7 +251,7 @@ class JsonLdTest extends TestCase
         $this->assertNull(Cache::get($repository->jsonLdCacheKey()));
     }
 
-    /** @test */
+    #[Test]
     public function cache_is_invalidated_after_finalize_contributors_sync(): void
     {
         Queue::fake();
@@ -265,7 +266,7 @@ class JsonLdTest extends TestCase
         $this->assertNull(Cache::get($repository->jsonLdCacheKey()));
     }
 
-    /** @test */
+    #[Test]
     public function author_json_ld_includes_enriched_fields(): void
     {
         Queue::fake();
@@ -300,7 +301,7 @@ class JsonLdTest extends TestCase
         $this->assertCount(1, $nodes);
     }
 
-    /** @test */
+    #[Test]
     public function author_json_ld_omits_empty_fields(): void
     {
         Queue::fake();
@@ -329,7 +330,7 @@ class JsonLdTest extends TestCase
         $this->assertArrayNotHasKey('affiliation', $data);
     }
 
-    /** @test */
+    #[Test]
     public function cache_is_invalidated_when_author_is_saved(): void
     {
         Queue::fake();
@@ -347,7 +348,7 @@ class JsonLdTest extends TestCase
         $this->assertNull(Cache::get($repository->jsonLdCacheKey()));
     }
 
-    /** @test */
+    #[Test]
     public function repository_detail_page_includes_json_ld_in_head(): void
     {
         Queue::fake();

@@ -9,13 +9,14 @@ use App\Models\Repository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Livewire\Livewire;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class RepositoriesListTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function the_component_can_render()
     {
         $component = Livewire::test(RepositoriesList::class);
@@ -23,7 +24,7 @@ class RepositoriesListTest extends TestCase
         $component->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function it_renders_without_error_when_a_repository_has_no_name()
     {
         Queue::fake();
@@ -34,7 +35,7 @@ class RepositoriesListTest extends TestCase
         $component->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function it_dispatches_repository_update_and_contributor_sync_for_a_github_repository()
     {
         Queue::fake();
@@ -55,7 +56,7 @@ class RepositoriesListTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_dispatches_only_repository_update_for_a_non_github_repository()
     {
         Queue::fake();

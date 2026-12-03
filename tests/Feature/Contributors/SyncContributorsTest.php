@@ -19,6 +19,7 @@ use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Mockery;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class SyncContributorsTest extends TestCase
@@ -84,7 +85,7 @@ class SyncContributorsTest extends TestCase
             ->andReturn($driver);
     }
 
-    /** @test */
+    #[Test]
     public function it_creates_contributors_and_attaches_them_to_a_repository(): void
     {
         Queue::fake();
@@ -107,7 +108,7 @@ class SyncContributorsTest extends TestCase
         $this->assertEquals(42, $repository->contributors()->find($contributor->id)->pivot->contributions);
     }
 
-    /** @test */
+    #[Test]
     public function it_updates_existing_contributors_without_duplicating(): void
     {
         Queue::fake();
@@ -132,7 +133,7 @@ class SyncContributorsTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_dispatches_fetch_orcid_job_for_contributors_without_orcid_fetched_at(): void
     {
         Queue::fake();
@@ -145,7 +146,7 @@ class SyncContributorsTest extends TestCase
         Queue::assertPushed(FetchContributorOrcid::class);
     }
 
-    /** @test */
+    #[Test]
     public function it_dispatches_fetch_orcid_job_even_when_already_fetched(): void
     {
         Queue::fake();
@@ -166,7 +167,7 @@ class SyncContributorsTest extends TestCase
         Queue::assertPushed(FetchContributorOrcid::class);
     }
 
-    /** @test */
+    #[Test]
     public function it_skips_non_github_repositories_gracefully(): void
     {
         Queue::fake();
@@ -182,7 +183,7 @@ class SyncContributorsTest extends TestCase
         Queue::assertNotPushed(FetchContributorOrcid::class);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_orcid_job_saves_orcid_when_found_in_profile(): void
     {
         $contributor = Contributor::factory()->create([
@@ -207,7 +208,7 @@ class SyncContributorsTest extends TestCase
         $this->assertNotNull($contributor->fresh()->orcid_fetched_at);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_orcid_job_sets_fetched_at_even_when_no_orcid_found(): void
     {
         $contributor = Contributor::factory()->create([
@@ -229,7 +230,7 @@ class SyncContributorsTest extends TestCase
         $this->assertNotNull($contributor->fresh()->orcid_fetched_at);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_orcid_job_extracts_full_name_from_profile_when_missing(): void
     {
         $contributor = Contributor::factory()->create([
@@ -253,7 +254,7 @@ class SyncContributorsTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_orcid_job_overwrites_existing_full_name_with_updated_profile_name(): void
     {
         $contributor = Contributor::factory()->create([
@@ -277,7 +278,7 @@ class SyncContributorsTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_orcid_job_keeps_existing_full_name_when_no_name_span_found_in_profile(): void
     {
         $contributor = Contributor::factory()->create([
@@ -298,7 +299,7 @@ class SyncContributorsTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_orcid_job_extracts_company_from_profile(): void
     {
         $contributor = Contributor::factory()->create([
@@ -322,7 +323,7 @@ class SyncContributorsTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_orcid_job_strips_at_prefix_from_github_org_company(): void
     {
         $contributor = Contributor::factory()->create([
@@ -346,7 +347,7 @@ class SyncContributorsTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_orcid_job_sets_company_to_null_when_not_found(): void
     {
         $contributor = Contributor::factory()->create([
@@ -367,7 +368,7 @@ class SyncContributorsTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function sync_contributors_does_not_overwrite_fetched_full_name_with_null(): void
     {
         Queue::fake();
@@ -393,7 +394,7 @@ class SyncContributorsTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_orcid_job_releases_itself_on_rate_limit_response(): void
     {
         $contributor = Contributor::factory()->create([
@@ -417,7 +418,7 @@ class SyncContributorsTest extends TestCase
         $this->assertNull($contributor->fresh()->orcid_fetched_at);
     }
 
-    /** @test */
+    #[Test]
     public function adding_a_repository_dispatches_contributor_sync_on_the_default_queue(): void
     {
         Queue::fake();
@@ -433,7 +434,7 @@ class SyncContributorsTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function weekly_sync_command_dispatches_on_the_contributors_queue(): void
     {
         Queue::fake();
@@ -448,7 +449,7 @@ class SyncContributorsTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function weekly_refresh_command_dispatches_orcid_jobs_on_the_contributors_queue(): void
     {
         Queue::fake();
@@ -463,7 +464,7 @@ class SyncContributorsTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function the_contributor_pipeline_propagates_its_queue_down_the_chain(): void
     {
         Queue::fake();
@@ -490,7 +491,7 @@ class SyncContributorsTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function fetch_contributors_page_job_has_rate_limited_middleware(): void
     {
         Queue::fake();
@@ -502,7 +503,7 @@ class SyncContributorsTest extends TestCase
         $this->assertContains(RateLimited::class, $middlewareClasses);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_contributor_orcid_job_has_rate_limited_middleware(): void
     {
         $contributor = Contributor::factory()->create();
@@ -512,7 +513,7 @@ class SyncContributorsTest extends TestCase
         $this->assertContains(RateLimited::class, $middlewareClasses);
     }
 
-    /** @test */
+    #[Test]
     public function sync_contributors_command_dispatches_job_for_single_repository(): void
     {
         Queue::fake();
@@ -525,7 +526,7 @@ class SyncContributorsTest extends TestCase
         Queue::assertPushed(SyncRepositoryContributors::class, fn ($job) => $job->repository->is($repository));
     }
 
-    /** @test */
+    #[Test]
     public function sync_contributors_command_dispatches_job_for_all_repositories(): void
     {
         Queue::fake();
@@ -539,7 +540,7 @@ class SyncContributorsTest extends TestCase
         Queue::assertPushed(SyncRepositoryContributors::class, fn ($job) => $job->repository->is($repo2));
     }
 
-    /** @test */
+    #[Test]
     public function sync_repository_contributors_job_dispatches_first_page_job(): void
     {
         Queue::fake();
@@ -553,7 +554,7 @@ class SyncContributorsTest extends TestCase
             && $job->accumulated === []);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_contributors_page_upserts_contributors_and_dispatches_next_page(): void
     {
         Queue::fake();
@@ -582,7 +583,7 @@ class SyncContributorsTest extends TestCase
         Queue::assertNotPushed(FinalizeContributorsSync::class);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_contributors_page_dispatches_finalize_when_page_is_empty(): void
     {
         Queue::fake();
@@ -604,7 +605,7 @@ class SyncContributorsTest extends TestCase
         Queue::assertNotPushed(FetchContributorsPage::class);
     }
 
-    /** @test */
+    #[Test]
     public function finalize_contributors_sync_attaches_contributors_and_dispatches_orcid_jobs(): void
     {
         Queue::fake();
@@ -628,7 +629,7 @@ class SyncContributorsTest extends TestCase
         Queue::assertPushed(FetchContributorOrcid::class, fn ($job) => $job->contributor->is($c2));
     }
 
-    /** @test */
+    #[Test]
     public function refresh_command_dispatches_jobs_for_all_non_bot_contributors(): void
     {
         Queue::fake();
@@ -643,7 +644,7 @@ class SyncContributorsTest extends TestCase
         Queue::assertPushed(FetchContributorOrcid::class, fn ($job) => $job->contributor->username === 'already-fetched');
     }
 
-    /** @test */
+    #[Test]
     public function refresh_command_skips_bots(): void
     {
         Queue::fake();
@@ -659,7 +660,7 @@ class SyncContributorsTest extends TestCase
         Queue::assertNotPushed(FetchContributorOrcid::class);
     }
 
-    /** @test */
+    #[Test]
     public function refresh_command_dispatches_jobs_for_all_contributors_regardless_of_fetch_status(): void
     {
         Queue::fake();
@@ -674,7 +675,7 @@ class SyncContributorsTest extends TestCase
         Queue::assertPushed(FetchContributorOrcid::class, fn ($job) => $job->contributor->is($c2));
     }
 
-    /** @test */
+    #[Test]
     public function get_contributors_skips_anonymous_and_bot_entries(): void
     {
         Queue::fake();
@@ -702,7 +703,7 @@ class SyncContributorsTest extends TestCase
         $this->assertEquals('octocat', $contributors[0]->username);
     }
 
-    /** @test */
+    #[Test]
     public function finalize_contributors_sync_populates_contributor_names_ordered_by_contributions(): void
     {
         Queue::fake();
@@ -732,7 +733,7 @@ class SyncContributorsTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function finalize_contributors_sync_excludes_bots_from_contributor_names(): void
     {
         Queue::fake();
@@ -762,7 +763,7 @@ class SyncContributorsTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function sync_contributors_action_populates_contributor_names(): void
     {
         Queue::fake();
@@ -781,7 +782,7 @@ class SyncContributorsTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function repository_search_scope_matches_contributor_names(): void
     {
         Queue::fake();

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
 use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
+use Rector\PHPUnit\Set\PHPUnitSetList;
 use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 use RectorLaravel\Set\LaravelLevelSetList;
 
@@ -18,6 +19,7 @@ return RectorConfig::configure()
     ->withPhpSets()
     ->withSets([
         LaravelLevelSetList::UP_TO_LARAVEL_120,
+        PHPUnitSetList::ANNOTATIONS_TO_ATTRIBUTES,
     ])
     ->withPreparedSets(
         deadCode: true,

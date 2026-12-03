@@ -9,13 +9,14 @@ use App\Models\Repository;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class ContributorsListTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function authenticated_user_can_view_the_contributors_index_page(): void
     {
         $user = User::factory()->create();
@@ -26,13 +27,13 @@ class ContributorsListTest extends TestCase
         $response->assertSeeLivewire(ContributorsList::class);
     }
 
-    /** @test */
+    #[Test]
     public function the_component_can_render(): void
     {
         Livewire::test(ContributorsList::class)->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function search_filter_matches_contributors_by_username(): void
     {
         Contributor::factory()->create(['username' => 'alice-dev']);
@@ -44,7 +45,7 @@ class ContributorsListTest extends TestCase
             ->assertDontSee('bob-coder');
     }
 
-    /** @test */
+    #[Test]
     public function search_filter_matches_contributors_by_full_name(): void
     {
         Contributor::factory()->create(['username' => 'user-a', 'full_name' => 'Alice Wonderland']);
@@ -56,7 +57,7 @@ class ContributorsListTest extends TestCase
             ->assertDontSee('user-b');
     }
 
-    /** @test */
+    #[Test]
     public function search_filter_matches_contributors_by_orcid(): void
     {
         Contributor::factory()->create(['username' => 'with-orcid', 'orcid' => '0000-0001-2345-6789']);
@@ -68,7 +69,7 @@ class ContributorsListTest extends TestCase
             ->assertDontSee('without-orcid');
     }
 
-    /** @test */
+    #[Test]
     public function repository_filter_limits_contributors_to_a_repository(): void
     {
         $repositoryA = Repository::factory()->create();
@@ -86,7 +87,7 @@ class ContributorsListTest extends TestCase
             ->assertDontSee('in-repo-b');
     }
 
-    /** @test */
+    #[Test]
     public function repository_select_displays_repository_name_slug(): void
     {
         Repository::factory()->create(['name' => 'owner/my-repo']);
@@ -95,7 +96,7 @@ class ContributorsListTest extends TestCase
             ->assertSee('owner/my-repo');
     }
 
-    /** @test */
+    #[Test]
     public function repository_select_excludes_repositories_without_a_name(): void
     {
         Repository::factory()->create(['name' => null]);
@@ -111,7 +112,7 @@ class ContributorsListTest extends TestCase
         $this->assertCount(1, $ids);
     }
 
-    /** @test */
+    #[Test]
     public function orcid_fetched_at_is_shown_in_table_when_set(): void
     {
         Contributor::factory()->create([
@@ -123,7 +124,7 @@ class ContributorsListTest extends TestCase
             ->assertSee('2025-03-15 10:30');
     }
 
-    /** @test */
+    #[Test]
     public function sort_by_repositories_desc_orders_by_count_descending(): void
     {
         $many = Contributor::factory()->create(['username' => 'many-repos']);
@@ -139,7 +140,7 @@ class ContributorsListTest extends TestCase
         $this->assertTrue(array_search('many-repos', $usernames) < array_search('few-repos', $usernames));
     }
 
-    /** @test */
+    #[Test]
     public function sort_by_bot_desc_puts_flagged_contributors_first(): void
     {
         Contributor::factory()->create(['username' => 'not-flagged', 'is_bot' => false]);
@@ -152,7 +153,7 @@ class ContributorsListTest extends TestCase
         $this->assertEquals('flagged', $usernames[0]);
     }
 
-    /** @test */
+    #[Test]
     public function select_all_only_selects_contributors_on_the_current_page(): void
     {
         Contributor::factory()->count(30)->create();
@@ -162,7 +163,7 @@ class ContributorsListTest extends TestCase
             ->assertSet('selectedIds', fn ($ids) => count($ids) <= 25);
     }
 
-    /** @test */
+    #[Test]
     public function github_app_badge_is_shown_for_apps_profiles(): void
     {
         Contributor::factory()->create([
@@ -174,7 +175,7 @@ class ContributorsListTest extends TestCase
             ->assertSee('GitHub App');
     }
 
-    /** @test */
+    #[Test]
     public function manual_badge_is_shown_for_manually_flagged_bot(): void
     {
         Contributor::factory()->create([
@@ -187,7 +188,7 @@ class ContributorsListTest extends TestCase
             ->assertSee('Manual');
     }
 
-    /** @test */
+    #[Test]
     public function toggle_bot_flags_and_unflags_a_contributor(): void
     {
         $contributor = Contributor::factory()->create([
@@ -206,7 +207,7 @@ class ContributorsListTest extends TestCase
         $this->assertFalse($contributor->fresh()->is_bot);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_info_calls_action_and_notifies_on_success(): void
     {
         $contributor = Contributor::factory()->create(['username' => 'some-user']);
@@ -221,7 +222,7 @@ class ContributorsListTest extends TestCase
             ->assertDispatched('notify');
     }
 
-    /** @test */
+    #[Test]
     public function fetch_info_shows_error_notification_on_rate_limit(): void
     {
         $contributor = Contributor::factory()->create(['username' => 'some-user']);
@@ -235,7 +236,7 @@ class ContributorsListTest extends TestCase
             ->assertDispatched('notify', type: 'error');
     }
 
-    /** @test */
+    #[Test]
     public function bulk_flag_as_bots_flags_selected_contributors(): void
     {
         $a = Contributor::factory()->create(['is_bot' => false]);
@@ -251,7 +252,7 @@ class ContributorsListTest extends TestCase
         $this->assertFalse($c->fresh()->is_bot);
     }
 
-    /** @test */
+    #[Test]
     public function bulk_unflag_as_bots_unflags_selected_contributors(): void
     {
         $a = Contributor::factory()->create(['is_bot' => true]);
@@ -265,7 +266,7 @@ class ContributorsListTest extends TestCase
         $this->assertFalse($b->fresh()->is_bot);
     }
 
-    /** @test */
+    #[Test]
     public function bulk_flag_clears_selection_after_action(): void
     {
         $contributor = Contributor::factory()->create(['is_bot' => false]);
@@ -277,7 +278,7 @@ class ContributorsListTest extends TestCase
             ->assertSet('selectAll', false);
     }
 
-    /** @test */
+    #[Test]
     public function bulk_fetch_info_calls_action_for_each_selected_contributor(): void
     {
         $a = Contributor::factory()->create();
@@ -293,7 +294,7 @@ class ContributorsListTest extends TestCase
             ->call('bulkFetchInfo');
     }
 
-    /** @test */
+    #[Test]
     public function select_all_populates_selected_ids_with_contributors_on_current_page(): void
     {
         $contributors = Contributor::factory()->count(3)->create();
@@ -303,7 +304,7 @@ class ContributorsListTest extends TestCase
             ->assertSet('selectedIds', $contributors->sortBy('username')->pluck('id')->map(fn ($id) => (string) $id)->values()->all());
     }
 
-    /** @test */
+    #[Test]
     public function updated_search_resets_pagination_and_clears_selection(): void
     {
         $contributor = Contributor::factory()->create();
@@ -314,7 +315,7 @@ class ContributorsListTest extends TestCase
             ->assertSet('selectedIds', []);
     }
 
-    /** @test */
+    #[Test]
     public function updated_repository_filter_resets_pagination_and_clears_selection(): void
     {
         $repository = Repository::factory()->create();
@@ -326,7 +327,7 @@ class ContributorsListTest extends TestCase
             ->assertSet('selectedIds', []);
     }
 
-    /** @test */
+    #[Test]
     public function excluding_bots_scope_excludes_both_url_and_manually_flagged_bots(): void
     {
         $human = Contributor::factory()->create([
