@@ -25,7 +25,7 @@ class AddEarlyHintsHeaders
 
         $links = [
             '<' . Vite::asset('resources/css/app.css') . '>; rel=preload; as=style',
-            '<' . Vite::asset('resources/js/app.js') . '>; rel=preload; as=script',
+            '<' . Vite::asset('resources/js/app.js') . '>; rel=modulepreload',
             '<' . url('/logo-horizontal.svg') . '>; rel=preload; as=image',
             '<' . url('/logo-vertical.svg') . '>; rel=preload; as=image',
         ];
