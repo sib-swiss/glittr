@@ -391,17 +391,17 @@ class Repositories extends Component
             });
         }
         if ($this->contributor != '') {
-            $repositories->where('contributor_names', 'like', '%' . $this->contributor . '%');
+            $repositories->where('repositories.contributor_names', 'like', '%' . $this->contributor . '%');
         }
         if ($this->minStars != '' && intval($this->minStars) > 0) {
-            $repositories->where('stargazers', '>=', intval($this->minStars));
+            $repositories->where('repositories.stargazers', '>=', intval($this->minStars));
         }
         if ($this->maxPush != '' && intval($this->maxPush) >= 0) {
             $lastPush = Carbon::now()->setHour(0)->subDays(intval($this->maxPush));
-            $repositories->where('last_push', '>=', $lastPush);
+            $repositories->where('repositories.last_push', '>=', $lastPush);
         }
         if ($this->license != '') {
-            $repositories->where('license', $this->license);
+            $repositories->where('repositories.license', $this->license);
         }
 
         if ($this->tags_and) {

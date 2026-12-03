@@ -74,7 +74,7 @@ class Repository extends Model
     #[\Illuminate\Database\Eloquent\Attributes\Scope]
     protected function enabled(Builder $query): void
     {
-        $query->where('enabled', true)->whereNotNull('name');
+        $query->where('repositories.enabled', true)->whereNotNull('repositories.name');
     }
 
     #[\Illuminate\Database\Eloquent\Attributes\Scope]
