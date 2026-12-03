@@ -86,14 +86,14 @@ class AuthorSlugTest extends TestCase
 
     public function test_author_page_returns_200_for_known_github_author(): void
     {
-        $author = Author::factory()->create(['api' => 'github', 'name' => 'jakevdp']);
+        Author::factory()->create(['api' => 'github', 'name' => 'jakevdp']);
 
         $this->get('/jakevdp')->assertStatus(200);
     }
 
     public function test_author_page_returns_200_for_known_gitlab_author(): void
     {
-        $author = Author::factory()->create(['api' => 'gitlab', 'name' => 'someuser']);
+        Author::factory()->create(['api' => 'gitlab', 'name' => 'someuser']);
 
         $this->get('/gitlab-someuser')->assertStatus(200);
     }
@@ -105,7 +105,7 @@ class AuthorSlugTest extends TestCase
 
     public function test_author_page_shows_author_display_name(): void
     {
-        $author = Author::factory()->create([
+        Author::factory()->create([
             'api' => 'github',
             'name' => 'jakevdp',
             'display_name' => 'Jake VanderPlas',
@@ -133,7 +133,7 @@ class AuthorSlugTest extends TestCase
 
         $response = $this->get('/');
 
-        $response->assertSee(route('repository', $repo->route_params), false);
+        $response->assertSeeHtml(route('repository', $repo->route_params));
     }
 
     // ── Repository model: readme fillable ────────────────────────────────

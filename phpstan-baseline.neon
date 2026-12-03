@@ -1,0 +1,877 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Actions/CreateSubmission.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Repository\:\:\$author\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/RemoteUpdateRepository.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Actions/RemoteUpdateRepository.php
+
+		-
+			message: '#^Parameter \#1 \$url of static method App\\Remote\\Helpers\:\:getRepositoryUserAndName\(\) expects Spatie\\Url\\Url, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/RemoteUpdateRepository.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany\:\:excludingBots\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Actions/SyncContributors.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$repository\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/ApicuronClient.php
+
+		-
+			message: '#^Call to an undefined static method GrahamCampbell\\GitHub\\Facades\\GitHub\:\:licenses\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 2
+			path: app/Console/Commands/GetLicences.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany\:\:excludingBots\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Console/Commands/RebuildContributorNamesCommand.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Console/Commands/SyncContributorsCommand.php
+
+		-
+			message: '#^Relation ''repositories'' is not found in App\\Models\\Author model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Console/Commands/UpdateAuthorsCommand.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Console/Commands/UpdateRepositoriesCommand.php
+
+		-
+			message: '#^Method App\\Data\\AuthorData\:\:fromGitLabGroup\(\) should return static\(App\\Data\\AuthorData\) but returns App\\Data\\AuthorData\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Data/AuthorData.php
+
+		-
+			message: '#^Method App\\Data\\AuthorData\:\:fromGitLabUser\(\) should return static\(App\\Data\\AuthorData\) but returns App\\Data\\AuthorData\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Data/AuthorData.php
+
+		-
+			message: '#^Method App\\Data\\AuthorData\:\:fromGithub\(\) should return static\(App\\Data\\AuthorData\) but returns App\\Data\\AuthorData\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Data/AuthorData.php
+
+		-
+			message: '#^Method App\\Data\\ContributorData\:\:fromGithub\(\) should return static\(App\\Data\\ContributorData\) but returns App\\Data\\ContributorData\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Data/ContributorData.php
+
+		-
+			message: '#^Method App\\Data\\RemoteData\:\:fromGitLab\(\) should return static\(App\\Data\\RemoteData\) but returns App\\Data\\RemoteData\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Data/RemoteData.php
+
+		-
+			message: '#^Method App\\Data\\RemoteData\:\:fromGithub\(\) should return static\(App\\Data\\RemoteData\) but returns App\\Data\\RemoteData\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Data/RemoteData.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\RepositoryController\:\:index\(\) should return Illuminate\\Http\\Response but returns Illuminate\\View\\View\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Admin/RepositoryController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\SubmissionController\:\:create\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/Admin/SubmissionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\SubmissionController\:\:destroy\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/Admin/SubmissionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\SubmissionController\:\:edit\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/Admin/SubmissionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\SubmissionController\:\:index\(\) should return Illuminate\\Http\\Response but returns Illuminate\\View\\View\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Admin/SubmissionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\SubmissionController\:\:show\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/Admin/SubmissionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\SubmissionController\:\:store\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/Admin/SubmissionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\SubmissionController\:\:update\(\) should return Illuminate\\Http\\Response but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/Admin/SubmissionController.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Admin/SubmissionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\TagController\:\:index\(\) should return Illuminate\\Http\\Response but returns Illuminate\\View\\View\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Admin/TagController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Category\:\:\$tags\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Api/RepositoryController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\Relation\<\*, \*, \*\>\:\:ordered\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Api/RepositoryController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\RepositoryController\:\:getQueryBuilder\(\) should return Spatie\\QueryBuilder\\QueryBuilder but returns Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Repository\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Api/RepositoryController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\RepositoryController\:\:index\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\Resources\\Json\\AnonymousResourceCollection\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Http/Controllers/Api/RepositoryController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\RepositoryController\:\:list\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Support\\Collection\<int, array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Api/RepositoryController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\<string, mixed\>, Closure\(App\\Models\\Repository\)\: array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Api/RepositoryController.php
+
+		-
+			message: '#^Relation ''author'' is not found in App\\Models\\Repository model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Api/RepositoryController.php
+
+		-
+			message: '#^Relation ''tags'' is not found in App\\Models\\Category model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Api/RepositoryController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\TagController\:\:index\(\) should return Illuminate\\Http\\Response but returns list\<array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Api/TagController.php
+
+		-
+			message: '#^Relation ''repositories'' is not found in App\\Models\\Tag model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Api/TagController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Author\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SitemapController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Repository\:\:\$route_params\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SitemapController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Author\>\:\:enabled\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/SitemapController.php
+
+		-
+			message: '#^Parameter \#1 \$lastModificationDate of method Spatie\\Sitemap\\Tags\\Url\:\:setLastModificationDate\(\) expects DateTimeInterface, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/SitemapController.php
+
+		-
+			message: '#^Relation ''repositories'' is not found in App\\Models\\Author model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/SitemapController.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuthorResource\:\:\$bio\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuthorResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuthorResource\:\:\$display_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuthorResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuthorResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuthorResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuthorResource\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuthorResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\AuthorResource\:\:\$website\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/AuthorResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryFullResource\:\:\$days_since_last_push\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryFullResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryFullResource\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryFullResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryFullResource\:\:\$license\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryFullResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryFullResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryFullResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryFullResource\:\:\$stargazers\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryFullResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryFullResource\:\:\$tags\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryFullResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryFullResource\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryFullResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryFullResource\:\:\$website\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryFullResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\RepositoryFullResource\:\:relationLoaded\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryFullResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryResource\:\:\$days_since_last_push\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryResource\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryResource\:\:\$stargazers\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryResource\:\:\$tags\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryResource\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\RepositoryResource\:\:\$website\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/RepositoryResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TagFullResource\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TagFullResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TagFullResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TagFullResource.php
+
+		-
+			message: '#^Call to an undefined method App\\Http\\Resources\\TagFullResource\:\:repositories\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Resources/TagFullResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TagResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TagResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\TagResource\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/TagResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany\:\:excludingBots\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Jobs/FinalizeContributorsSync.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$repository\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Jobs/SendApicuronSubmission.php
+
+		-
+			message: '#^Property App\\Models\\Update\:\:\$errors \(string\|null\) does not accept array\<int, array\<string, int\<0, max\>\|string\>\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Jobs/StackableUpdateRepositoryData.php
+
+		-
+			message: '#^Property App\\Livewire\\Admin\\ContributorsList\:\:\$selectedIds \(array\<int\>\) does not accept array\<string\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Livewire/Admin/ContributorsList.php
+
+		-
+			message: '#^Relation ''tags'' is not found in App\\Models\\Ontology model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/Admin/Ontologies.php
+
+		-
+			message: '#^Property App\\Livewire\\Admin\\RepositoriesList\:\:\$repositoryBeingUpdated \(int\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Livewire/Admin/RepositoriesList.php
+
+		-
+			message: '#^Property App\\Livewire\\Admin\\RepositoriesList\:\:\$repositoryIdBeingDeleted \(int\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Livewire/Admin/RepositoriesList.php
+
+		-
+			message: '#^Relation ''author'' is not found in App\\Models\\Repository model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/Admin/RepositoriesList.php
+
+		-
+			message: '#^Relation ''tags'' is not found in App\\Models\\Repository model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/Admin/RepositoriesList.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Repository\:\:\$tags\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Admin/RepositoryForm.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Submission\:\:\$tags\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Admin/RepositoryForm.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Livewire/Admin/RepositoryForm.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: app/Livewire/Admin/RepositoryForm.php
+
+		-
+			message: '#^Parameter \$url of static method App\\Remote\\RemoteManager\:\:resolveAPI\(\) expects string\|null, Spatie\\Url\\Url given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/Admin/RepositoryForm.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Admin\\TagForm\:\:\$category\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Admin/TagForm.php
+
+		-
+			message: '#^Property App\\Livewire\\Admin\\TagForm\:\:\$categories \(array\) does not accept Illuminate\\Support\\Collection\<int, string\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Livewire/Admin/TagForm.php
+
+		-
+			message: '#^Property App\\Livewire\\Admin\\TagForm\:\:\$ontologies \(array\) does not accept Illuminate\\Support\\Collection\<int, string\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Livewire/Admin/TagForm.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\Relation\<\*, \*, \*\>\:\:ordered\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/Admin/TagsList.php
+
+		-
+			message: '#^Property App\\Livewire\\Admin\\TagsList\:\:\$categoryIdBeingDeleted \(int\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Livewire/Admin/TagsList.php
+
+		-
+			message: '#^Property App\\Livewire\\Admin\\TagsList\:\:\$categoryIdBeingUpdated \(int\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: app/Livewire/Admin/TagsList.php
+
+		-
+			message: '#^Property App\\Livewire\\Admin\\TagsList\:\:\$tagIdBeingDeleted \(int\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Livewire/Admin/TagsList.php
+
+		-
+			message: '#^Property App\\Livewire\\Admin\\TagsList\:\:\$tagIdBeingUpdated \(int\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: app/Livewire/Admin/TagsList.php
+
+		-
+			message: '#^Relation ''tags'' is not found in App\\Models\\Category model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/Admin/TagsList.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Tag\:\:\$repositories_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Repositories.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany\:\:excludingBots\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/Repositories.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Tag\>\:\:mapWithKeys\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Livewire/Repositories.php
+
+		-
+			message: '#^Parameter \#1 \$value of function collect contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Livewire/Repositories.php
+
+		-
+			message: '#^Parameter \#3 \$callback of method Illuminate\\Cache\\Repository\:\:remember\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Livewire/Repositories.php
+
+		-
+			message: '#^Property App\\Livewire\\Repositories\:\:\$grouped_tags \(array\) does not accept Illuminate\\Support\\Collection\<\(int\|string\), array\<string, mixed\>\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Livewire/Repositories.php
+
+		-
+			message: '#^Relation ''author'' is not found in App\\Models\\Repository model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/Repositories.php
+
+		-
+			message: '#^Relation ''repositories'' is not found in App\\Models\\Tag model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/Repositories.php
+
+		-
+			message: '#^Relation ''tags'' is not found in App\\Models\\Repository model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Livewire/Repositories.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany\:\:excludingBots\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/RepositoryContributors.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Category\:\:\$tags\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/TagSelect.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\Relation\<\*, \*, \*\>\:\:ordered\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/TagSelect.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$selected$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Livewire/TagSelect.php
+
+		-
+			message: '#^Property App\\Livewire\\TagSelect\:\:\$mainTag \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Livewire/TagSelect.php
+
+		-
+			message: '#^Relation ''category'' is not found in App\\Models\\Tag model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/TagSelect.php
+
+		-
+			message: '#^Relation ''tags'' is not found in App\\Models\\Category model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Livewire/TagSelect.php
+
+		-
+			message: '#^Method App\\Models\\Author\:\:findBySlug\(\) should return static\(App\\Models\\Author\)\|null but returns App\\Models\\Author\|null\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Models/Author.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between non\-falsy\-string and '''' will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Models/Author.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\Relation\<\*, \*, \*\>\:\:ordered\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Category.php
+
+		-
+			message: '#^Relation ''tags'' is not found in App\\Models\\Category model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Models/Category.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany\<Illuminate\\Database\\Eloquent\\Model,Illuminate\\Database\\Eloquent\\Model,Illuminate\\Database\\Eloquent\\Relations\\Pivot,string\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model&object\{pivot\: Illuminate\\Database\\Eloquent\\Relations\\Pivot\}, int\)\: mixed, Closure\(App\\Models\\Repository\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Contributor.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Contributor\:\:\$pivot\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Repository\:\:\$author\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Repository\:\:\$tags\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$orcid\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Cannot call method diff\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Cannot call method diffInDays\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Loose comparison using \!\= between non\-falsy\-string and '''' will always evaluate to true\.$#'
+			identifier: notEqual.alwaysTrue
+			count: 2
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Method App\\Models\\Repository\:\:getContributorsJsonLd\(\) should return array\<int, array\<string, string\>\> but returns array\<int, array\<string, array\<string, string\>\|string\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{''@type''\: ''Person'', ''@id''\: string, name\: string, sameAs\?\: string, image\?\: non\-falsy\-string, affiliation\?\: array\{''@type''\: ''Organization'', name\: non\-falsy\-string\}\}, Closure\(App\\Models\\Contributor\)\: array\{''@type''\: ''Person'', ''@id''\: string, name\: string, sameAs\?\: string, image\?\: non\-falsy\-string, affiliation\?\: array\{''@type''\: ''Organization'', name\: non\-falsy\-string\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:filter\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|null, Closure\(App\\Models\\Contributor\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:sortByDesc\(\) expects array\<array\{string, string\}\|\(callable\(Illuminate\\Database\\Eloquent\\Model, Illuminate\\Database\\Eloquent\\Model\)\: mixed\)\|\(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed\)\|string\>\|\(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed\)\|string, Closure\(App\\Models\\Contributor\)\: mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Relation ''author'' is not found in App\\Models\\Repository model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Models/Repository.php
+
+		-
+			message: '#^Relation ''tags'' is not found in App\\Models\\Repository model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Models/Repository.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Models\\User\:\:\$appends is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$appends\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Models\\User\:\:\$hidden is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$hidden\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^PHPDoc type array\<string\> of property App\\Models\\User\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Property App\\Providers\\EventServiceProvider\:\:\$listen \(array\<class\-string, array\<int, class\-string\>\>\) does not accept default value of type array\<string, list\<string\>\>\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: app/Providers/EventServiceProvider.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Remote/Drivers/GitLabDriver.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Gitlab\\Api\\Users\:\:show\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Remote/Drivers/GitLabDriver.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 2
+			path: app/Remote/Drivers/GitLabDriver.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Remote/Drivers/GithubDriver.php
+
+		-
+			message: '#^Parameter \#1 \$url of static method App\\Remote\\Helpers\:\:getRepositoryUserAndName\(\) expects Spatie\\Url\\Url, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Remote/Drivers/GithubDriver.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 2
+			path: app/Remote/Drivers/GithubDriver.php
+
+		-
+			message: '#^Cannot call method getHost\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Remote/RemoteManager.php
+
+		-
+			message: '#^Call to static method factory\(\) on an unknown class App\\Models\\Team\.$#'
+			identifier: class.notFound
+			count: 1
+			path: database/factories/UserFactory.php
+
+		-
+			message: '#^Method Database\\Factories\\UserFactory\:\:withPersonalTeam\(\) should return \$this\(Database\\Factories\\UserFactory\) but returns static\(Database\\Factories\\UserFactory\)\.$#'
+			identifier: return.type
+			count: 2
+			path: database/factories/UserFactory.php
+
+		-
+			message: '#^PHPDoc type string of property Database\\Factories\\UserFactory\:\:\$model is not covariant with PHPDoc type class\-string\<App\\Models\\User\> of overridden property Illuminate\\Database\\Eloquent\\Factories\\Factory\<App\\Models\\User\>\:\:\$model\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: database/factories/UserFactory.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 3
+			path: database/seeders/DatabaseSeeder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Repository\:\:\$route_params\.$#'
+			identifier: property.notFound
+			count: 1
+			path: routes/web.php
+
+		-
+			message: '#^Access to an undefined property Laravel\\Socialite\\Contracts\\User\:\:\$token\.$#'
+			identifier: property.notFound
+			count: 1
+			path: routes/web.php
+
+		-
+			message: '#^Call to an undefined method Laravel\\Socialite\\Contracts\\Provider\:\:setScopes\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: routes/web.php
+
+		-
+			message: '#^Relation ''author'' is not found in App\\Models\\Repository model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: routes/web.php
+
+		-
+			message: '#^Relation ''tags'' is not found in App\\Models\\Repository model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: routes/web.php

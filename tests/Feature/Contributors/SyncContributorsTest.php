@@ -52,7 +52,7 @@ class SyncContributorsTest extends TestCase
      *
      * @param array<int, array<mixed>> $pages
      */
-    private function mockGithubClientWithPages(Repository $repository, array $pages): GitHubManager
+    private function mockGithubClientWithPages(array $pages): GitHubManager
     {
         $httpClientMock = Mockery::mock();
 
@@ -498,7 +498,7 @@ class SyncContributorsTest extends TestCase
         $repository = $this->makeGithubRepository();
         $job = new FetchContributorsPage($repository, 1);
 
-        $middlewareClasses = array_map(fn ($m) => get_class($m), $job->middleware());
+        $middlewareClasses = array_map(get_class(...), $job->middleware());
         $this->assertContains(RateLimited::class, $middlewareClasses);
     }
 
@@ -508,7 +508,7 @@ class SyncContributorsTest extends TestCase
         $contributor = Contributor::factory()->create();
         $job = new FetchContributorOrcid($contributor);
 
-        $middlewareClasses = array_map(fn ($m) => get_class($m), $job->middleware());
+        $middlewareClasses = array_map(get_class(...), $job->middleware());
         $this->assertContains(RateLimited::class, $middlewareClasses);
     }
 
@@ -548,11 +548,9 @@ class SyncContributorsTest extends TestCase
 
         (new SyncRepositoryContributors($repository))->handle();
 
-        Queue::assertPushed(FetchContributorsPage::class, function ($job) use ($repository) {
-            return $job->repository->is($repository)
-                && $job->page === 1
-                && $job->accumulated === [];
-        });
+        Queue::assertPushed(FetchContributorsPage::class, fn ($job) => $job->repository->is($repository)
+            && $job->page === 1
+            && $job->accumulated === []);
     }
 
     /** @test */
@@ -562,7 +560,7 @@ class SyncContributorsTest extends TestCase
 
         $repository = $this->makeGithubRepository();
 
-        $clientMock = $this->mockGithubClientWithPages($repository, [
+        $clientMock = $this->mockGithubClientWithPages([
             1 => [
                 ['id' => 1, 'login' => 'alice', 'html_url' => 'https://github.com/alice', 'avatar_url' => null, 'contributions' => 10],
                 ['id' => 2, 'login' => 'bob', 'html_url' => 'https://github.com/bob', 'avatar_url' => null, 'contributions' => 5],
@@ -580,9 +578,7 @@ class SyncContributorsTest extends TestCase
         $this->assertDatabaseHas('contributors', ['username' => 'alice']);
         $this->assertDatabaseHas('contributors', ['username' => 'bob']);
 
-        Queue::assertPushed(FetchContributorsPage::class, function ($job) use ($repository) {
-            return $job->repository->is($repository) && $job->page === 2 && count($job->accumulated) === 2;
-        });
+        Queue::assertPushed(FetchContributorsPage::class, fn ($job) => $job->repository->is($repository) && $job->page === 2 && count($job->accumulated) === 2);
         Queue::assertNotPushed(FinalizeContributorsSync::class);
     }
 
@@ -593,7 +589,7 @@ class SyncContributorsTest extends TestCase
 
         $repository = $this->makeGithubRepository();
 
-        $clientMock = $this->mockGithubClientWithPages($repository, [3 => []]);
+        $clientMock = $this->mockGithubClientWithPages([3 => []]);
 
         $driver = new GithubDriver($clientMock, ['connection' => 'main']);
         $driver->setRepository($repository);
@@ -604,9 +600,7 @@ class SyncContributorsTest extends TestCase
         $accumulated = [42 => 10, 43 => 5];
         (new FetchContributorsPage($repository, 3, $accumulated))->handle();
 
-        Queue::assertPushed(FinalizeContributorsSync::class, function ($job) use ($repository, $accumulated) {
-            return $job->repository->is($repository) && $job->accumulated === $accumulated;
-        });
+        Queue::assertPushed(FinalizeContributorsSync::class, fn ($job) => $job->repository->is($repository) && $job->accumulated === $accumulated);
         Queue::assertNotPushed(FetchContributorsPage::class);
     }
 
@@ -690,7 +684,7 @@ class SyncContributorsTest extends TestCase
             'url' => 'https://github.com/test/repo',
         ]);
 
-        $clientMock = $this->mockGithubClientWithPages($repository, [
+        $clientMock = $this->mockGithubClientWithPages([
             1 => [
                 ['id' => 42, 'login' => 'octocat', 'type' => 'User', 'html_url' => 'https://github.com/octocat', 'avatar_url' => null, 'contributions' => 10],
                 ['type' => 'Anonymous', 'name' => 'Ghost', 'email' => 'ghost@example.com', 'contributions' => 3],

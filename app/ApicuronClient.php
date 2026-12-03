@@ -41,12 +41,11 @@ class ApicuronClient
             'timestamp' => $submission->created_at->toISOString(),
             'resource_id' => $this->resourceId,
         ];
-        $response = $this->client->post(
+
+        return $this->client->post(
             $this->url . '/api/reports/single',
             $data
         );
-
-        return $response;
     }
 
     public function getTerms()

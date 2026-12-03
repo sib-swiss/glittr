@@ -36,14 +36,12 @@ class UpdateRepositoriesCommandTest extends TestCase
         $this->assertNotNull($update->started_at);
         $this->assertNull($update->finished_at);
 
-        Bus::assertBatched(function (PendingBatch $batch) use ($update): bool {
-            return $batch->name === 'Update Repositories Data'
-                && $batch->allowsFailures()
-                && $batch->jobs->count() === 2
-                && $batch->jobs->every(
-                    fn ($job): bool => $job instanceof StackableUpdateRepositoryData && $job->updateId === $update->id
-                );
-        });
+        Bus::assertBatched(fn (PendingBatch $batch): bool => $batch->name === 'Update Repositories Data'
+            && $batch->allowsFailures()
+            && $batch->jobs->count() === 2
+            && $batch->jobs->every(
+                fn ($job): bool => $job instanceof StackableUpdateRepositoryData && $job->updateId === $update->id
+            ));
     }
 
     public function test_it_finalizes_the_update_log_when_all_repositories_succeed(): void

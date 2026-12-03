@@ -31,7 +31,7 @@ class ImportOntology extends Command
         $this->comment('Start importing.');
         $this->newLine();
 
-        $reader = Reader::createFromPath(database_path('import/topic_ontologies.csv', 'r'));
+        $reader = Reader::createFromPath(database_path('import/topic_ontologies.csv'));
         foreach ($reader->getRecords() as $offset => $topic) {
             if ($offset > 0 && count($topic) > 7 && $topic[1] !== '') {
                 $name = $topic[1];

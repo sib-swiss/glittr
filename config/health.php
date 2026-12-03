@@ -107,7 +107,7 @@ return [
      * This way you can get notified if Horizon goes down.
      */
     'horizon' => [
-        'heartbeat_url' => env('HORIZON_HEARTBEAT_URL', null),
+        'heartbeat_url' => env('HORIZON_HEARTBEAT_URL'),
     ],
 
     /*
@@ -116,7 +116,7 @@ return [
      * This way you can get notified if the schedule fails to run.
      */
     'schedule' => [
-        'heartbeat_url' => env('SCHEDULE_HEARTBEAT_URL', null),
+        'heartbeat_url' => env('SCHEDULE_HEARTBEAT_URL'),
     ],
 
     /*

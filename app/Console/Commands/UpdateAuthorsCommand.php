@@ -57,7 +57,7 @@ class UpdateAuthorsCommand extends Command
         $this->newLine();
         $this->comment('Finished updating authors data.');
 
-        if (!empty($failures)) {
+        if ($failures !== []) {
             $this->warn(count($failures) . ' author(s) failed to update. Sending report...');
             foreach (config('glittr.support_emails', []) as $recipient) {
                 if (filter_var($recipient, FILTER_VALIDATE_EMAIL)) {

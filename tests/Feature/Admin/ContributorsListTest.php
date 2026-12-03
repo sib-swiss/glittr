@@ -89,7 +89,7 @@ class ContributorsListTest extends TestCase
     /** @test */
     public function repository_select_displays_repository_name_slug(): void
     {
-        $repository = Repository::factory()->create(['name' => 'owner/my-repo']);
+        Repository::factory()->create(['name' => 'owner/my-repo']);
 
         Livewire::test(ContributorsList::class)
             ->assertSee('owner/my-repo');

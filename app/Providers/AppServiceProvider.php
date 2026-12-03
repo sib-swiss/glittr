@@ -27,13 +27,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        RateLimiter::for('github_contributors', function (object $job) {
-            return Limit::perHour(4500);
-        });
+        RateLimiter::for('github_contributors', fn (object $job) => Limit::perHour(4500));
 
-        RateLimiter::for('github_scraping', function (object $job) {
-            return Limit::perMinute(20);
-        });
+        RateLimiter::for('github_scraping', fn (object $job) => Limit::perMinute(20));
 
         view()->composer(
             ['layouts.guest'],

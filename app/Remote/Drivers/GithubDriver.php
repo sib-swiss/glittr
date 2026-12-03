@@ -46,7 +46,7 @@ class GithubDriver extends Driver
                     $repoData['version'] = $release['name'];
                     $repoData['version_published_at'] = $release['published_at'];
                 }
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // No release found
             }
 
@@ -55,7 +55,7 @@ class GithubDriver extends Driver
                 if (isset($readmeData['content'])) {
                     $repoData['readme'] = base64_decode(str_replace("\n", '', $readmeData['content']));
                 }
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // No README found
             }
 
@@ -71,8 +71,8 @@ class GithubDriver extends Driver
 
         if (! $url && $this->author && $this->author->name != '') {
             $userData = $this->getClient()->user()->show($this->author->name);
-        } elseif ($url || ($this->repository && $this->repository->url)) {
-            if (! $url) {
+        } elseif ($url instanceof \Spatie\Url\Url || ($this->repository && $this->repository->url)) {
+            if (!$url instanceof \Spatie\Url\Url) {
                 $url = $this->repository->url;
             }
             [$username, $repository_name] = Helpers::getRepositoryUserAndName($url);
@@ -100,7 +100,7 @@ class GithubDriver extends Driver
             $pageContributors = $this->getContributorsPage($page);
             $contributors = array_merge($contributors, $pageContributors);
             $page++;
-        } while (! empty($pageContributors));
+        } while ($pageContributors !== []);
 
         return $contributors;
     }

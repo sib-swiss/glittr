@@ -7,19 +7,12 @@ use App\Models\Contributor;
 use App\Models\Repository;
 use App\Remote\Drivers\GithubDriver;
 use DateTime;
-use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\Middleware\RateLimited;
-use Illuminate\Queue\SerializesModels;
 
 class FetchContributorsPage implements ShouldQueue
 {
-    use Dispatchable;
-    use InteractsWithQueue;
-    use Queueable;
-    use SerializesModels;
+    use \Illuminate\Foundation\Queue\Queueable;
 
     /**
      * @param array<int, int> $accumulated [contributor_id => contributions]
@@ -57,7 +50,7 @@ class FetchContributorsPage implements ShouldQueue
 
         $contributors = $driver->getContributorsPage($this->page);
 
-        if (empty($contributors)) {
+        if ($contributors === []) {
             FinalizeContributorsSync::dispatch($this->repository, $this->accumulated)->onQueue($this->queue);
 
             return;

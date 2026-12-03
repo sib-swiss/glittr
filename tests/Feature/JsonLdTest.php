@@ -363,8 +363,8 @@ class JsonLdTest extends TestCase
         $response = $this->get(route('repository', $repository->route_params));
 
         $response->assertStatus(200);
-        $response->assertSee('application/ld+json', false);
-        $response->assertSee('https://github.com/alice', false);
-        $response->assertSee('https://orcid.org/0000-0002-1825-0097', false);
+        $response->assertSeeHtml('application/ld+json');
+        $response->assertSeeHtml('https://github.com/alice');
+        $response->assertSeeHtml('https://orcid.org/0000-0002-1825-0097');
     }
 }

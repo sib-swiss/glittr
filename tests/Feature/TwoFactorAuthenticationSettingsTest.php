@@ -30,6 +30,7 @@ class TwoFactorAuthenticationSettingsTest extends TestCase
 
         $this->assertNotNull($user->two_factor_secret);
         $this->assertCount(8, $user->recoveryCodes());
+        return null;
     }
 
     public function test_recovery_codes_can_be_regenerated()
@@ -52,6 +53,7 @@ class TwoFactorAuthenticationSettingsTest extends TestCase
 
         $this->assertCount(8, $user->recoveryCodes());
         $this->assertCount(8, array_diff($user->recoveryCodes(), $user->fresh()->recoveryCodes()));
+        return null;
     }
 
     public function test_two_factor_authentication_can_be_disabled()
@@ -72,5 +74,6 @@ class TwoFactorAuthenticationSettingsTest extends TestCase
         $component->call('disableTwoFactorAuthentication');
 
         $this->assertNull($user->fresh()->two_factor_secret);
+        return null;
     }
 }

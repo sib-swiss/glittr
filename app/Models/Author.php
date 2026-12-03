@@ -28,16 +28,6 @@ class Author extends Model
         'website',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array
-     */
-    protected $casts = [
-        'url' => Url::class,
-        'website' => Url::class,
-    ];
-
     public function repositories()
     {
         return $this->hasMany(Repository::class);
@@ -52,11 +42,11 @@ class Author extends Model
         });
     }
 
-    public function getSlugAttribute(): string
+    protected function slug(): \Illuminate\Database\Eloquent\Casts\Attribute
     {
-        return $this->api === 'gitlab'
+        return \Illuminate\Database\Eloquent\Casts\Attribute::make(get: fn () => $this->api === 'gitlab'
             ? 'gitlab-' . strtolower($this->name)
-            : strtolower($this->name);
+            : strtolower($this->name));
     }
 
     public static function findBySlug(string $slug): ?static
@@ -106,7 +96,7 @@ class Author extends Model
         if ($this->twitter_username) {
             $sameAs[] = 'https://twitter.com/' . $this->twitter_username;
         }
-        if (! empty($sameAs)) {
+        if ($sameAs !== []) {
             $node->addValue('sameAs', $sameAs);
         }
 
@@ -115,5 +105,15 @@ class Author extends Model
         }
 
         return [$node];
+    }
+    /**
+     * The attributes that should be cast.
+     */
+    protected function casts(): array
+    {
+        return [
+            'url' => Url::class,
+            'website' => Url::class,
+        ];
     }
 }

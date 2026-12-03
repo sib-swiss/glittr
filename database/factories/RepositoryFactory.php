@@ -62,19 +62,15 @@ class RepositoryFactory extends Factory
 
     public function enabled(bool $enabled = true): Factory
     {
-        return $this->state(function (array $attritubes) use ($enabled) {
-            return [
-                'enabled' => $enabled,
-            ];
-        });
+        return $this->state(fn (array $attritubes) => [
+            'enabled' => $enabled,
+        ]);
     }
 
     public function valid(bool $valid = true): Factory
     {
-        return $this->state(function (array $attritubes) use ($valid) {
-            return [
-                'url' => self::getRandomRepositories($valid),
-            ];
-        });
+        return $this->state(fn (array $attritubes) => [
+            'url' => self::getRandomRepositories($valid),
+        ]);
     }
 }

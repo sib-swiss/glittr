@@ -9,20 +9,6 @@ use App\Remote\Contracts\DriverContract;
 abstract class Driver implements DriverContract
 {
     /**
-     * Client class to make the call
-     *
-     * @var mixed
-     */
-    protected $client;
-
-    /**
-     * API extra config from remote config info
-     *
-     * @var array
-     */
-    protected $config;
-
-    /**
      * Current repository to process
      *
      * @var Repository
@@ -36,10 +22,20 @@ abstract class Driver implements DriverContract
      */
     protected $author;
 
-    public function __construct($client = null, $config = null)
-    {
-        $this->client = $client;
-        $this->config = $config;
+    /**
+     * @param mixed $client
+     * @param mixed[] $config
+     */
+    public function __construct(
+        /**
+         * Client class to make the call
+         */
+        protected $client = null,
+        /**
+         * API extra config from remote config info
+         */
+        protected $config = null
+    ) {
     }
 
     public function setRepository(Repository $repository): self

@@ -104,7 +104,7 @@ class RepositoryForm extends Component
             $this->action = 'add';
         }
 
-        if ($fromSubmissionId && $this->action == 'add') {
+        if ($fromSubmissionId && $this->action === 'add') {
             $submission = Submission::find($fromSubmissionId);
             if ($submission) {
                 $this->submissionId = $submission->id;
@@ -176,7 +176,7 @@ class RepositoryForm extends Component
                 $query->where('id', '!=', $this->repository['id']);
             }
             // remove trailing slash if any
-            if (substr($this->repository['url'], -1) == '/') {
+            if (str_ends_with($this->repository['url'], '/')) {
                 $url = substr($this->repository['url'], 0, -1);
             } else {
                 $url = $this->repository['url'];
