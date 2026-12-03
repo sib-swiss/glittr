@@ -5,22 +5,15 @@ namespace App\Jobs;
 use App\Actions\RemoteUpdateRepository;
 use App\Models\Repository;
 use App\Models\Update;
-use Illuminate\Bus\Queueable;
+use Illuminate\Bus\Batchable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
-use Sammyjo20\LaravelHaystack\Concerns\Stackable;
-use Sammyjo20\LaravelHaystack\Contracts\StackableJob;
+use Illuminate\Foundation\Queue\Queueable;
 use Throwable;
 
-class StackableUpdateRepositoryData implements ShouldQueue, StackableJob
+class StackableUpdateRepositoryData implements ShouldQueue
 {
-    use Dispatchable;
-    use InteractsWithQueue;
+    use Batchable;
     use Queueable;
-    use SerializesModels;
-    use Stackable;
 
     /**
      * The repository to udpate
@@ -28,6 +21,13 @@ class StackableUpdateRepositoryData implements ShouldQueue, StackableJob
      * @var Repository
      */
     public $repository;
+
+    /**
+     * The update log id shared across the batch
+     *
+     * @var int
+     */
+    public $updateId;
 
     /**
      * Number of allowed tries
@@ -46,9 +46,10 @@ class StackableUpdateRepositoryData implements ShouldQueue, StackableJob
         return [10, 30, 60];
     }
 
-    public function __construct(Repository $repository)
+    public function __construct(Repository $repository, int $updateId)
     {
         $this->repository = $repository;
+        $this->updateId = $updateId;
     }
 
     public function handle(RemoteUpdateRepository $remoteUpdateRepository): void
@@ -58,7 +59,7 @@ class StackableUpdateRepositoryData implements ShouldQueue, StackableJob
         $remoteUpdateRepository->execute($this->repository);
 
         $logger = $this->getUpdateLog();
-        if ($logger) {
+        if ($logger instanceof Update) {
             $logger->increment('success');
         }
     }
@@ -70,9 +71,8 @@ class StackableUpdateRepositoryData implements ShouldQueue, StackableJob
      */
     public function failed(Throwable $exception)
     {
-        //TODO: check exception to catch api limit and pause all the haystack ?
         $logger = $this->getUpdateLog();
-        if ($logger) {
+        if ($logger instanceof Update) {
             $logger->increment('error');
 
             $errors = $logger->errors;
@@ -88,11 +88,6 @@ class StackableUpdateRepositoryData implements ShouldQueue, StackableJob
 
     protected function getUpdateLog(): ?Update
     {
-        $update_id = $this->getHaystackData('update_id');
-        if ($update_id) {
-            return Update::find($update_id);
-        }
-
-        return null;
+        return Update::find($this->updateId);
     }
 }

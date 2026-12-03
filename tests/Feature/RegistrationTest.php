@@ -21,6 +21,7 @@ class RegistrationTest extends TestCase
         $response = $this->get('/register');
 
         $response->assertStatus(200);
+        return null;
     }
 
     public function test_registration_screen_cannot_be_rendered_if_support_is_disabled()
@@ -32,6 +33,7 @@ class RegistrationTest extends TestCase
         $response = $this->get('/register');
 
         $response->assertStatus(404);
+        return null;
     }
 
     public function test_new_users_can_register()
@@ -50,5 +52,6 @@ class RegistrationTest extends TestCase
 
         $this->assertAuthenticated();
         $response->assertRedirect(RouteServiceProvider::HOME);
+        return null;
     }
 }

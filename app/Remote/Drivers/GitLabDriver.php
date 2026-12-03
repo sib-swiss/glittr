@@ -16,7 +16,7 @@ class GitLabDriver extends Driver
     /**
      * Undocumented function
      *
-     * @param  GitHubManager  $client
+     * @param  GitLabManager  $client
      * @param  array  $config
      */
     public function __construct($client = null, $config = null)
@@ -56,7 +56,7 @@ class GitLabDriver extends Driver
                     if (isset($readmeFile['content'])) {
                         $repoData['readme'] = base64_decode(str_replace("\n", '', $readmeFile['content']));
                     }
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                     // No README found
                 }
             }
@@ -74,13 +74,12 @@ class GitLabDriver extends Driver
                 $userData = $this->getClient()->users()->show($this->author->remote_id);
 
                 return AuthorData::fromGitLabUser($userData);
-            } else {
-                $userData = $this->getClient()->groups()->show($this->author->remote_id);
-
-                return AuthorData::fromGitLabGroup($userData);
             }
-        } elseif ($url || ($this->repository && $this->repository->url)) {
-            if (! $url) {
+            $userData = $this->getClient()->groups()->show($this->author->remote_id);
+            return AuthorData::fromGitLabGroup($userData);
+        }
+        if ($url instanceof \Spatie\Url\Url || ($this->repository && $this->repository->url)) {
+            if (!$url instanceof \Spatie\Url\Url) {
                 $url = $this->repository->url;
             }
             [$username, $repository_name] = Helpers::getRepositoryUserAndName($url);
@@ -106,6 +105,8 @@ class GitLabDriver extends Driver
                 throw new Exception('Unable to determine author type.');
             }
         }
+
+        return null;
     }
 
     /**

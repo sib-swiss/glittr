@@ -79,7 +79,7 @@ class ContributorsList extends Component
 
     public function bulkFlagAsBots(): void
     {
-        if (empty($this->selectedIds)) {
+        if ($this->selectedIds === []) {
             return;
         }
 
@@ -91,7 +91,7 @@ class ContributorsList extends Component
 
     public function bulkUnflagAsBots(): void
     {
-        if (empty($this->selectedIds)) {
+        if ($this->selectedIds === []) {
             return;
         }
 
@@ -103,7 +103,7 @@ class ContributorsList extends Component
 
     public function bulkFetchInfo(): void
     {
-        if (empty($this->selectedIds)) {
+        if ($this->selectedIds === []) {
             return;
         }
 

@@ -64,33 +64,27 @@ Route::middleware('early.hints')->group(
     function () {
         Route::get(
             '/',
-            function () {
-                return view(
-                    'homepage',
-                    [
-                    'title' => app(GeneralSettings::class)->homepage_page_title,
-                    ]
-                );
-            }
+            fn () => view(
+                'homepage',
+                [
+                'title' => app(GeneralSettings::class)->homepage_page_title,
+                ]
+            )
         )->name('homepage');
 
         Route::get(
             '/repository/{repository}',
-            function (Repository $repository) {
-                return redirect()->route('repository', $repository->route_params, 301);
-            }
+            fn (Repository $repository) => redirect()->route('repository', $repository->route_params, 301)
         )->name('repository.legacy');
 
         Route::get(
             'contribute',
-            function () {
-                return view(
-                    'contribute',
-                    [
-                    'title' => 'Contribute | ' . app(GeneralSettings::class)->site_name,
-                    ]
-                );
-            }
+            fn () => view(
+                'contribute',
+                [
+                'title' => 'Contribute | ' . app(GeneralSettings::class)->site_name,
+                ]
+            )
         )->name('contribute');
 
         Route::get(
@@ -113,7 +107,7 @@ Route::middleware('early.hints')->group(
             '/{slug}',
             function (string $slug) {
                 $author = Author::findBySlug($slug);
-                if (! $author) {
+                if (!$author instanceof \App\Models\Author) {
                     abort(404);
                 }
 
@@ -132,11 +126,9 @@ Route::middleware('early.hints')->group(
 // ORCID OAuth routes.
 Route::get(
     'orcid/login',
-    function () {
-        return Socialite::driver('orcid')
-            ->setScopes(['/authenticate'])
-            ->redirect();
-    }
+    fn () => Socialite::driver('orcid')
+        ->setScopes(['/authenticate'])
+        ->redirect()
 )->name('orcid.login');
 
 Route::get(

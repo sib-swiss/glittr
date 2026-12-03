@@ -11,11 +11,8 @@ class AuthorsUpdated extends Mailable
     use Queueable;
     use SerializesModels;
 
-    public array $failures;
-
-    public function __construct(array $failures)
+    public function __construct(public array $failures)
     {
-        $this->failures = $failures;
     }
 
     public function build()

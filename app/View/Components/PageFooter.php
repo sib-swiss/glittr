@@ -46,15 +46,13 @@ class PageFooter extends Component
 
     /**
      * Create a new component instance.
-     *
-     * @return void
      */
     public function __construct(GeneralSettings $settings)
     {
         $parser = new MarkdownExtra();
         $parser->hard_wrap = true;
 
-        $this->last_updated_at = Cache::get('last_updated_at', null);
+        $this->last_updated_at = Cache::get('last_updated_at');
 
         $this->footer_text = $parser->transform($settings->footer_text);
         $this->about_text = $parser->transform($settings->about_text);

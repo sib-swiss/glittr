@@ -25,16 +25,6 @@ class Contributor extends Model
         'is_bot',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array
-     */
-    protected $casts = [
-        'orcid_fetched_at' => 'datetime',
-        'is_bot' => 'boolean',
-    ];
-
     public function repositories(): BelongsToMany
     {
         return $this->belongsToMany(Repository::class)->withPivot('contributions');
@@ -51,9 +41,20 @@ class Contributor extends Model
         });
     }
 
-    public function scopeExcludingBots(Builder $query): void
+    #[\Illuminate\Database\Eloquent\Attributes\Scope]
+    protected function excludingBots(Builder $query): void
     {
         $query->where('is_bot', false)
             ->where('profile_url', 'not like', 'https://github.com/apps/%');
+    }
+    /**
+     * The attributes that should be cast.
+     */
+    protected function casts(): array
+    {
+        return [
+            'orcid_fetched_at' => 'datetime',
+            'is_bot' => 'boolean',
+        ];
     }
 }

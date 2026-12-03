@@ -11,8 +11,6 @@ class CategoriesColors extends Component
 {
     /**
      * Create a new component instance.
-     *
-     * @return void
      */
     public function __construct()
     {
@@ -47,6 +45,6 @@ class CategoriesColors extends Component
             return $values;
         });
 
-        return view('components.categories-colors', compact('categories_colors'));
+        return view('components.categories-colors', ['categories_colors' => $categories_colors]);
     }
 }

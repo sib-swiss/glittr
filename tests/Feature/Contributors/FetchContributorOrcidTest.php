@@ -9,13 +9,14 @@ use App\Models\Repository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class FetchContributorOrcidTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function it_clears_repository_json_ld_cache_when_orcid_is_found(): void
     {
         $repository = Repository::factory()->create();
@@ -40,7 +41,7 @@ class FetchContributorOrcidTest extends TestCase
         $this->assertNull(Cache::get($repository->jsonLdCacheKey()));
     }
 
-    /** @test */
+    #[Test]
     public function it_decodes_html_entities_in_full_name(): void
     {
         $contributor = Contributor::factory()->create([
@@ -61,7 +62,7 @@ class FetchContributorOrcidTest extends TestCase
         $this->assertSame("Aaron O'Leary", $contributor->fresh()->full_name);
     }
 
-    /** @test */
+    #[Test]
     public function it_does_not_clear_repository_json_ld_cache_when_no_orcid_is_found(): void
     {
         $repository = Repository::factory()->create();

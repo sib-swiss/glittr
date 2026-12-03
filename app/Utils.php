@@ -11,7 +11,7 @@ class Utils
      */
     public static function ensureUrl(string $url): string
     {
-        if ($url != '') {
+        if ($url !== '') {
             if (! Str::startsWith($url, 'https://') && ! Str::startsWith($url, 'http://')) {
                 return 'https://'.$url;
             }

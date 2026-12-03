@@ -26,6 +26,7 @@ class EmailVerificationTest extends TestCase
         $response = $this->actingAs($user)->get('/email/verify');
 
         $response->assertStatus(200);
+        return null;
     }
 
     public function test_email_can_be_verified()
@@ -50,6 +51,7 @@ class EmailVerificationTest extends TestCase
 
         $this->assertTrue($user->fresh()->hasVerifiedEmail());
         $response->assertRedirect(RouteServiceProvider::HOME.'?verified=1');
+        return null;
     }
 
     public function test_email_can_not_verified_with_invalid_hash()
@@ -69,5 +71,6 @@ class EmailVerificationTest extends TestCase
         $this->actingAs($user)->get($verificationUrl);
 
         $this->assertFalse($user->fresh()->hasVerifiedEmail());
+        return null;
     }
 }

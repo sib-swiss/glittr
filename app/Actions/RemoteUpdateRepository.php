@@ -10,16 +10,8 @@ use Illuminate\Support\Carbon;
 
 class RemoteUpdateRepository
 {
-    /**
-     * Attach author action
-     *
-     * @var AttachAuthorAction
-     */
-    protected $attachAuthor;
-
-    public function __construct(AttachAuthor $attachAuthorAction)
+    public function __construct(protected AttachAuthor $attachAuthorAction)
     {
-        $this->attachAuthorAction = $attachAuthorAction;
     }
 
     public function execute(Repository $repository)

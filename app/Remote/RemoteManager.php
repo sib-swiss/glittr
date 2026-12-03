@@ -21,9 +21,11 @@ class RemoteManager extends Manager
      */
     public function for(Repository|Author $model): ?DriverContract
     {
-        if ($model->api != '') {
-            $driver = $this->driver($model->api);
+        if ($model->api == '') {
+            return null;
         }
+
+        $driver = $this->driver($model->api);
 
         if (($model instanceof Repository) && method_exists($driver, 'setRepository')) {
             $driver->setRepository($model);
@@ -41,7 +43,7 @@ class RemoteManager extends Manager
     {
         $apis = $this->getConfiguredAPIs();
 
-        if ($repository) {
+        if ($repository instanceof \App\Models\Repository) {
             $host = $repository->url->getHost();
         } else {
             $host = Url::fromString($url)->getHost();
@@ -88,18 +90,16 @@ class RemoteManager extends Manager
         // callbacks allow developers to build their own "drivers" easily using Closures.
         if (isset($this->customCreators[$driver])) {
             return $this->callCustomCreator($driver);
-        } else {
-            // Look in our config file for driver configurations
-            $apis = $this->getConfiguredAPIs();
+        }
+        // Look in our config file for driver configurations
+        $apis = $this->getConfiguredAPIs();
+        if (isset($apis[$driver]) && isset($apis[$driver]['driver'])) {
+            $config = $apis[$driver];
+            $driverClass = $config['driver'];
+            $method = 'create'.Str::studly($driverClass).'Driver';
 
-            if (isset($apis[$driver]) && isset($apis[$driver]['driver'])) {
-                $config = $apis[$driver];
-                $driverClass = $config['driver'];
-                $method = 'create'.Str::studly($driverClass).'Driver';
-
-                if (method_exists($this, $method)) {
-                    return $this->$method($config);
-                }
+            if (method_exists($this, $method)) {
+                return $this->$method($config);
             }
         }
 

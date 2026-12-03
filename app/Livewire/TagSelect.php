@@ -37,7 +37,7 @@ class TagSelect extends Component
      *
      * @var array
      */
-    public $mainTag = null;
+    public $mainTag;
 
     /**
      * List of categories for select

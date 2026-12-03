@@ -37,23 +37,6 @@ class Repository extends Model
         'version_published_at',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array
-     */
-    protected $casts = [
-        'url' => Url::class,
-        'website' => Url::class,
-        'stargazers' => 'integer',
-        'enabled' => 'boolean',
-        'last_push' => 'datetime:Y-m-d H:i:s',
-        'refreshed_at' => 'datetime:Y-m-d H:i:s',
-        'repository_created_at' => 'datetime:Y-m-d H:i:s',
-        'repository_updated_at' => 'datetime:Y-m-d H:i:s',
-        'version_published_at' => 'datetime:Y-m-d H:i:s',
-    ];
-
     public function author()
     {
         return $this->belongsTo(Author::class);
@@ -75,24 +58,27 @@ class Repository extends Model
             $days = $this->last_push->diff(Carbon::now())->days;
             if ($days <= 30) {
                 return 'bg-green-400';
-            } elseif ($days <= 90) {
-                return 'bg-yellow-400';
-            } elseif ($days <= 365) {
-                return 'bg-orange-400';
-            } else {
-                return 'bg-red-400';
             }
+            if ($days <= 90) {
+                return 'bg-yellow-400';
+            }
+            if ($days <= 365) {
+                return 'bg-orange-400';
+            }
+            return 'bg-red-400';
         }
 
         return 'bg-gray-400';
     }
 
-    public function scopeEnabled(Builder $query): void
+    #[\Illuminate\Database\Eloquent\Attributes\Scope]
+    protected function enabled(Builder $query): void
     {
         $query->where('enabled', true)->whereNotNull('name');
     }
 
-    public function scopeSearch(Builder $query, string $search): void
+    #[\Illuminate\Database\Eloquent\Attributes\Scope]
+    protected function search(Builder $query, string $search): void
     {
         $query->where(function ($query) use ($search) {
             $terms = explode(' ', $search);
@@ -116,17 +102,18 @@ class Repository extends Model
         });
     }
 
-    public function scopeOrderedBy(Builder $query, string $column, string $direction = 'asc'): void
+    #[\Illuminate\Database\Eloquent\Attributes\Scope]
+    protected function orderedBy(Builder $query, string $column, string $direction = 'asc'): void
     {
-        if ($column == 'author') {
+        if ($column === 'author') {
             $query->select('repositories.*');
             $query->join('authors', 'repositories.author_id', '=', 'authors.id');
             $column = 'authors.display_name';
         }
 
-        if ($column == 'last_push') {
+        if ($column === 'last_push') {
             // Number of days so invert the direction (datetime)
-            $direction = $direction == 'asc' ? 'desc' : 'asc';
+            $direction = $direction === 'asc' ? 'desc' : 'asc';
         }
 
         $query->orderBy($column, $direction);
@@ -134,24 +121,23 @@ class Repository extends Model
 
     /**
      * Returns the named route parameters for generating slug-based URLs.
-     *
-     * @return array{username: string, reponame: string}
      */
-    public function getRouteParamsAttribute(): array
+    protected function routeParams(): \Illuminate\Database\Eloquent\Casts\Attribute
     {
-        [$username, $reponame] = array_pad(explode('/', $this->name, 2), 2, '');
-
-        return ['username' => $username, 'reponame' => $reponame];
+        return \Illuminate\Database\Eloquent\Casts\Attribute::make(get: function () {
+            [$username, $reponame] = array_pad(explode('/', $this->name, 2), 2, '');
+            return ['username' => $username, 'reponame' => $reponame];
+        });
     }
 
-    public function getMainCategoryAttribute(): ?Tag
+    protected function mainCategory(): \Illuminate\Database\Eloquent\Casts\Attribute
     {
-        return $this->tags?->first();
+        return \Illuminate\Database\Eloquent\Casts\Attribute::make(get: fn () => $this->tags?->first());
     }
 
-    public function getDaysSinceLastPushAttribute(): ?int
+    protected function daysSinceLastPush(): \Illuminate\Database\Eloquent\Casts\Attribute
     {
-        return $this->last_push?->diffInDays();
+        return \Illuminate\Database\Eloquent\Casts\Attribute::make(get: fn (): ?int => $this->last_push ? (int) $this->last_push->diffInDays() : null);
     }
 
     /**
@@ -268,7 +254,7 @@ class Repository extends Model
                 $about[] = $data;
             }
         }
-        if (! empty($about)) {
+        if ($about !== []) {
             $jsonLd->addValue('about', $about);
         }
 
@@ -298,7 +284,7 @@ class Repository extends Model
             );
 
             $contributors = $this->getContributorsJsonLd();
-            if (! empty($contributors)) {
+            if ($contributors !== []) {
                 $data['contributor'] = $contributors;
             }
 
@@ -363,5 +349,22 @@ class Repository extends Model
                 return $node;
             })
             ->all();
+    }
+    /**
+     * The attributes that should be cast.
+     */
+    protected function casts(): array
+    {
+        return [
+            'url' => Url::class,
+            'website' => Url::class,
+            'stargazers' => 'integer',
+            'enabled' => 'boolean',
+            'last_push' => 'datetime:Y-m-d H:i:s',
+            'refreshed_at' => 'datetime:Y-m-d H:i:s',
+            'repository_created_at' => 'datetime:Y-m-d H:i:s',
+            'repository_updated_at' => 'datetime:Y-m-d H:i:s',
+            'version_published_at' => 'datetime:Y-m-d H:i:s',
+        ];
     }
 }
