@@ -38,7 +38,7 @@ class ImportBase extends Command
         $this->newLine();
 
         $total = 0;
-        $otherCategory = Category::where('name', 'Others')->first();
+        Category::where('name', 'Others')->first();
 
         if ($this->option('clean')) {
             Author::query()->delete();
@@ -50,7 +50,7 @@ class ImportBase extends Command
             Category::query()->delete();
         }
 
-        $reader = Reader::createFromPath(database_path('import/topics.csv', 'r'));
+        $reader = Reader::createFromPath(database_path('import/topics.csv'));
         $topics = [];
         $colors = config('glittr.colors');
         foreach ($reader->getRecords() as $offset => $topic) {
@@ -75,8 +75,8 @@ class ImportBase extends Command
             }
         }
 
-        $reader = Reader::createFromPath(database_path('import/slug_tags.csv', 'r'));
-        foreach ($reader->getRecords() as $offset => $repo) {
+        $reader = Reader::createFromPath(database_path('import/slug_tags.csv'));
+        foreach ($reader->getRecords() as $repo) {
             if (count($repo) > 1) {
                 if (isset($repo[0]) && $repo[0] != '') {
                     $url = trim($repo[0]);
@@ -95,16 +95,14 @@ class ImportBase extends Command
                                     $repoName = strtolower($paths[count($paths) - 2].'/'.end($paths));
                                     $repoTopics = explode(',', $repo[1]);
                                     $topicIds = [];
-                                    if (! empty($repoTopics)) {
-                                        foreach ($repoTopics as $topic) {
-                                            $topic = trim($topic);
-                                            if (isset($topics[$topic])) {
-                                                $topicIds[] = $topics[$topic];
-                                            } else {
-                                                $topicIds[] = Tag::firstOrCreate([
-                                                    'name' => $topic,
-                                                ])->id;
-                                            }
+                                    foreach ($repoTopics as $topic) {
+                                        $topic = trim($topic);
+                                        if (isset($topics[$topic])) {
+                                            $topicIds[] = $topics[$topic];
+                                        } else {
+                                            $topicIds[] = Tag::firstOrCreate([
+                                                'name' => $topic,
+                                            ])->id;
                                         }
                                     }
                                     $repository = Repository::firstOrCreate([

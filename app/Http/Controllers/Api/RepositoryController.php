@@ -24,9 +24,8 @@ class RepositoryController extends Controller
         // Paginate if request has a page parameter
         if (request()->has('page')) {
             return RepositoryFullResource::collection($queryBuilder->jsonPaginate(100));
-        } else {
-            return RepositoryFullResource::collection($queryBuilder->get());
         }
+        return RepositoryFullResource::collection($queryBuilder->get());
     }
 
     /**
@@ -84,24 +83,20 @@ class RepositoryController extends Controller
         )
             ->ordered()
             ->get()
-            ->map(function ($category) use ($grouped) {
-                $data = [
-                    'name' => $category->name,
-                    'topics' => $category->tags->map(function ($tag) use ($grouped) {
-                        $repositories = $grouped->get($tag->id);
-                        if ($repositories) {
-                            return [
-                                'name' => $tag->name,
-                                'repositories' => RepositoryResource::collection($repositories),
-                            ];
-                        }
+            ->map(fn ($category) => [
+                'name' => $category->name,
+                'topics' => $category->tags->map(function ($tag) use ($grouped) {
+                    $repositories = $grouped->get($tag->id);
+                    if ($repositories) {
+                        return [
+                            'name' => $tag->name,
+                            'repositories' => RepositoryResource::collection($repositories),
+                        ];
+                    }
 
-                        return null;
-                    })->filter()->values(),
-                ];
-
-                return $data;
-            });
+                    return null;
+                })->filter()->values(),
+            ]);
     }
 
     /**

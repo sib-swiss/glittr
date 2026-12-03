@@ -33,5 +33,6 @@ class DeleteApiTokenTest extends TestCase
             ->call('deleteApiToken');
 
         $this->assertCount(0, $user->fresh()->tokens);
+        return null;
     }
 }

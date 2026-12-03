@@ -6,13 +6,14 @@ use App\Models\Author;
 use App\Models\Repository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class SitemapTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function sitemap_returns_xml_with_correct_content_type(): void
     {
         $response = $this->get('/sitemap.xml');
@@ -21,7 +22,7 @@ class SitemapTest extends TestCase
         $this->assertStringStartsWith('text/xml', $response->headers->get('Content-Type'));
     }
 
-    /** @test */
+    #[Test]
     public function sitemap_includes_static_pages(): void
     {
         $response = $this->get('/sitemap.xml');
@@ -33,7 +34,7 @@ class SitemapTest extends TestCase
         $this->assertStringContainsString(url('/terms-of-use'), $content);
     }
 
-    /** @test */
+    #[Test]
     public function sitemap_includes_enabled_repositories(): void
     {
         Queue::fake();
@@ -50,7 +51,7 @@ class SitemapTest extends TestCase
         $this->assertStringContainsString('acme/my-repo', $response->getContent());
     }
 
-    /** @test */
+    #[Test]
     public function sitemap_excludes_disabled_repositories(): void
     {
         Queue::fake();
@@ -67,7 +68,7 @@ class SitemapTest extends TestCase
         $this->assertStringNotContainsString('hidden-repo', $response->getContent());
     }
 
-    /** @test */
+    #[Test]
     public function sitemap_includes_authors_with_enabled_repositories(): void
     {
         Queue::fake();
@@ -90,7 +91,7 @@ class SitemapTest extends TestCase
         $this->assertStringContainsString('glittrauthor', $response->getContent());
     }
 
-    /** @test */
+    #[Test]
     public function sitemap_excludes_authors_with_no_enabled_repositories(): void
     {
         Queue::fake();
@@ -113,7 +114,7 @@ class SitemapTest extends TestCase
         $this->assertStringNotContainsString('ghostauthor', $response->getContent());
     }
 
-    /** @test */
+    #[Test]
     public function sitemap_includes_repository_lastmod_when_available(): void
     {
         Queue::fake();

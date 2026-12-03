@@ -28,7 +28,7 @@ class RepositoriesSeeder extends Seeder
         foreach ($repositories as $repository) {
             $repository->author_id = $authorsIds[array_rand($authorsIds, 1)];
             $repository->save();
-            $repository->tags()->sync($tags->random(rand(1, 4))->pluck('id')->toArray());
+            $repository->tags()->sync($tags->random(random_int(1, 4))->pluck('id')->toArray());
         }
     }
 }

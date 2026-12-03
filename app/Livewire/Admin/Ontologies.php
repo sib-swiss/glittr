@@ -16,9 +16,9 @@ class Ontologies extends Component
 
     public $confirmingDeletion = false;
 
-    public $idBeingUpdated = null;
+    public $idBeingUpdated;
 
-    public $idBeingDeleted = null;
+    public $idBeingDeleted;
 
     public $addIncrement = 0;
 

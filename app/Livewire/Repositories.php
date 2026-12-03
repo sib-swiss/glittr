@@ -53,7 +53,7 @@ class Repositories extends Component
 
     public $split_tags_filter;
 
-    #[Url(except: '', as: 'tags')]
+    #[Url(as: 'tags', except: '')]
     public $tagIds = '';
 
     #[Url(except: '')]

@@ -32,7 +32,7 @@ class TagsList extends Component
      *
      * @var int
      */
-    public $categoryIdBeingUpdated = null;
+    public $categoryIdBeingUpdated;
 
     /**
      * Auto-increment to create new empty render of form after each save/cancel
@@ -74,7 +74,7 @@ class TagsList extends Component
      *
      * @var int
      */
-    public $tagIdBeingUpdated = null;
+    public $tagIdBeingUpdated;
 
     /**
      * Auto-increment to create new empty render of form after each save/cancel
@@ -165,7 +165,7 @@ class TagsList extends Component
 
     public function sortCategories(array $categoryIds): void
     {
-        if (! empty($categoryIds)) {
+        if ($categoryIds !== []) {
             Category::setNewOrder($categoryIds);
             Cache::tags('categories')->flush();
             $this->notify(__('Categories order successfully updated.'));
@@ -228,7 +228,7 @@ class TagsList extends Component
 
     public function sortTags(array $tagIds)
     {
-        if (! empty($tagIds)) {
+        if ($tagIds !== []) {
             Tag::setNewOrder($tagIds);
             Cache::tags('tags')->flush();
             $this->notify(__('Tags order successfully updated.'));
@@ -241,6 +241,6 @@ class TagsList extends Component
             $query->ordered()->withCount('repositories');
         }])->ordered()->get();
 
-        return view('livewire.admin.tags-list', compact('categories'));
+        return view('livewire.admin.tags-list', ['categories' => $categories]);
     }
 }

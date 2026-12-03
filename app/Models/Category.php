@@ -31,11 +31,9 @@ class Category extends Model implements Sortable
     public static function getCategoriesWithTags()
     {
         return Cache::tags(['categories', 'tags', 'repositories'])
-            ->remember('categories_list', (30 * 60), function () {
-                return self::with(['tags' => function ($query) {
-                    $query->ordered()->withCount('repositories');
-                }])->ordered()->get();
-            });
+            ->remember('categories_list', (30 * 60), fn () => self::with(['tags' => function ($query) {
+                $query->ordered()->withCount('repositories');
+            }])->ordered()->get());
     }
 
     /**

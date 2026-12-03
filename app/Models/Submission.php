@@ -11,18 +11,6 @@ class Submission extends Model
 {
     use HasFactory;
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array
-     */
-    protected $casts = [
-        'url' => Url::class,
-        'website' => Url::class,
-        'validated' => 'boolean',
-        'validated_at' => 'datetime:Y-m-d H:i:s',
-    ];
-
     protected $fillable = [
         'url',
         'name',
@@ -42,7 +30,8 @@ class Submission extends Model
         return $this->belongsToMany(Tag::class)->using(SubmissionTag::class);
     }
 
-    public function scopePending(Builder $query): void
+    #[\Illuminate\Database\Eloquent\Attributes\Scope]
+    protected function pending(Builder $query): void
     {
         $query->whereNull('validated_at');
     }
@@ -55,5 +44,17 @@ class Submission extends Model
     public function repositoryExists(): bool
     {
         return Repository::where('url', $this->url)->exists();
+    }
+    /**
+     * The attributes that should be cast.
+     */
+    protected function casts(): array
+    {
+        return [
+            'url' => Url::class,
+            'website' => Url::class,
+            'validated' => 'boolean',
+            'validated_at' => 'datetime:Y-m-d H:i:s',
+        ];
     }
 }
