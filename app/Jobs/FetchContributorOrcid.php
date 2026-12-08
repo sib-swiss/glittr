@@ -14,6 +14,13 @@ class FetchContributorOrcid implements ShouldQueue
 {
     use \Illuminate\Foundation\Queue\Queueable;
 
+    /**
+     * Stop after this many unhandled exceptions; rate-limit releases do not count.
+     *
+     * @var int
+     */
+    public $maxExceptions = 3;
+
     public function __construct(public Contributor $contributor)
     {
     }
@@ -25,6 +32,16 @@ class FetchContributorOrcid implements ShouldQueue
     public function retryUntil(): DateTime
     {
         return now()->addHours(48);
+    }
+
+    /**
+     * Seconds to wait before retrying after an exception.
+     *
+     * @return array<int, int>
+     */
+    public function backoff(): array
+    {
+        return [60, 300, 900];
     }
 
     /**
