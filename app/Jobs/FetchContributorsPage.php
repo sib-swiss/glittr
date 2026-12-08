@@ -7,12 +7,21 @@ use App\Models\Contributor;
 use App\Models\Repository;
 use App\Remote\Drivers\GithubDriver;
 use DateTime;
+use Github\Exception\RuntimeException as GithubRuntimeException;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\Middleware\RateLimited;
+use Illuminate\Support\Facades\Log;
 
 class FetchContributorsPage implements ShouldQueue
 {
     use \Illuminate\Foundation\Queue\Queueable;
+
+    /**
+     * Stop after this many unhandled exceptions; rate-limit releases do not count.
+     *
+     * @var int
+     */
+    public $maxExceptions = 3;
 
     /**
      * @param array<int, int> $accumulated [contributor_id => contributions]
@@ -33,6 +42,16 @@ class FetchContributorsPage implements ShouldQueue
     }
 
     /**
+     * Seconds to wait before retrying after an exception.
+     *
+     * @return array<int, int>
+     */
+    public function backoff(): array
+    {
+        return [60, 300, 900];
+    }
+
+    /**
      * @return array<object>
      */
     public function middleware(): array
@@ -48,7 +67,21 @@ class FetchContributorsPage implements ShouldQueue
             return;
         }
 
-        $contributors = $driver->getContributorsPage($this->page);
+        try {
+            $contributors = $driver->getContributorsPage($this->page);
+        } catch (GithubRuntimeException $exception) {
+            if ($exception->getCode() !== 404) {
+                throw $exception;
+            }
+
+            Log::warning('FetchContributorsPage: repository not found on GitHub, skipping contributors sync', [
+                'repository_id' => $this->repository->id,
+                'url' => (string) $this->repository->url,
+                'page' => $this->page,
+            ]);
+
+            return;
+        }
 
         if ($contributors === []) {
             FinalizeContributorsSync::dispatch($this->repository, $this->accumulated)->onQueue($this->queue);
